@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const CATS = [
-  { href: "/women", label: "Women", seed: "cat-women", sub: "Dresses · Tops · Ethnic" },
-  { href: "/men", label: "Men", seed: "cat-men", sub: "Shirts · Jeans · Jackets" },
-  { href: "/kids", label: "Kids", seed: "cat-kids", sub: "Boys · Girls · Infants" },
+  { href: "/women", label: "Women", kw: "woman,fashion", lock: 31, sub: "Dresses · Tops · Ethnic" },
+  { href: "/men", label: "Men", kw: "man,fashion", lock: 12, sub: "Shirts · Jeans · Jackets" },
+  { href: "/kids", label: "Kids", kw: "kids,fashion", lock: 7, sub: "Boys · Girls · Infants" },
 ];
 
 export default function CategoryStrip() {
@@ -25,7 +25,7 @@ export default function CategoryStrip() {
             <div
               className="absolute inset-0 transition duration-500 group-hover:scale-105"
               style={{
-                backgroundImage: `url(https://picsum.photos/seed/${c.seed}/800/600)`,
+                backgroundImage: `url(https://loremflickr.com/800/600/${c.kw}?lock=${c.lock})`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}

@@ -6,7 +6,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 opacity-50"
         style={{
-          backgroundImage: "url(https://picsum.photos/seed/fashionly-hero/1800/900)",
+          backgroundImage: "url(https://loremflickr.com/1800/900/fashion,model,clothing?lock=20)",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

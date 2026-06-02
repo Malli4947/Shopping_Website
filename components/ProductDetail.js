@@ -8,10 +8,12 @@ import { discountPct } from "@/lib/products";
 
 export default function ProductDetail({ product, related }) {
   const { addItem } = useCart();
+  const gallery = product.images?.length ? product.images : [product.image];
   const [size, setSize] = useState(null);
   const [color, setColor] = useState(product.colors[0]);
   const [qty, setQty] = useState(1);
   const [msg, setMsg] = useState("");
+  const [activeImg, setActiveImg] = useState(gallery[0]);
 
   const off = discountPct(product.price, product.mrp);
 
@@ -43,25 +45,34 @@ export default function ProductDetail({ product, related }) {
         <div className="grid gap-4">
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-neutral-100">
             <Image
-              src={product.image}
+              key={activeImg}
+              src={activeImg}
               alt={product.name}
               fill
               sizes="(max-width:1024px) 100vw, 50vw"
               className="object-cover"
               priority
+              unoptimized
             />
           </div>
           <div className="grid grid-cols-4 gap-3">
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="relative aspect-square overflow-hidden rounded-lg bg-neutral-100">
+            {gallery.map((src, n) => (
+              <button
+                key={src}
+                onClick={() => setActiveImg(src)}
+                className={`relative aspect-square overflow-hidden rounded-lg bg-neutral-100 ring-offset-2 transition ${
+                  activeImg === src ? "ring-2 ring-ink" : "hover:opacity-80"
+                }`}
+              >
                 <Image
-                  src={`https://picsum.photos/seed/${product.id}-${n}/200/200`}
-                  alt={`${product.name} view ${n}`}
+                  src={src}
+                  alt={`${product.name} view ${n + 1}`}
                   fill
                   sizes="120px"
                   className="object-cover"
+                  unoptimized
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>

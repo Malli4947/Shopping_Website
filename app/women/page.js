@@ -11,7 +11,7 @@ export default function WomenPage() {
   const meta = genderMeta.women;
   return (
     <>
-      <CategoryBanner label={meta.label} tagline={meta.tagline} seed="women-hero" />
+      <CategoryBanner label={meta.label} tagline={meta.tagline} kw="woman,fashion,clothing" lock={52} />
       <CategoryClient meta={meta} categories={getCategories("women")} />
     </>
   );

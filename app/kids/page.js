@@ -11,7 +11,7 @@ export default function KidsPage() {
   const meta = genderMeta.kids;
   return (
     <>
-      <CategoryBanner label={meta.label} tagline={meta.tagline} seed="kids-hero" />
+      <CategoryBanner label={meta.label} tagline={meta.tagline} kw="kids,children,fashion" lock={18} />
       <CategoryClient meta={meta} categories={getCategories("kids")} />
     </>
   );

@@ -57,14 +57,16 @@ export default function HomePage() {
       <section className="container-page">
         <div className="grid gap-5 md:grid-cols-2">
           <PromoCard
-            seed="promo-sale"
+            kw="sale,fashion,clothing"
+            lock={61}
             eyebrow="End of Season"
             title="Up to 60% Off"
             cta="Shop Sale"
             href="/women"
           />
           <PromoCard
-            seed="promo-ethnic"
+            kw="saree,indian,fashion"
+            lock={29}
             eyebrow="Festive Edit"
             title="Ethnic Wear"
             cta="Explore"
@@ -95,7 +97,7 @@ export default function HomePage() {
   );
 }
 
-function PromoCard({ seed, eyebrow, title, cta, href }) {
+function PromoCard({ kw, lock, eyebrow, title, cta, href }) {
   return (
     <Link
       href={href}
@@ -104,7 +106,7 @@ function PromoCard({ seed, eyebrow, title, cta, href }) {
       <div
         className="absolute inset-0 transition duration-500 group-hover:scale-105"
         style={{
-          backgroundImage: `url(https://picsum.photos/seed/${seed}/900/400)`,
+          backgroundImage: `url(https://loremflickr.com/900/400/${kw}?lock=${lock})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

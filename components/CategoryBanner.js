@@ -1,10 +1,10 @@
-export default function CategoryBanner({ label, tagline, seed }) {
+export default function CategoryBanner({ label, tagline, kw, lock }) {
   return (
     <section className="relative overflow-hidden bg-neutral-900 text-white">
       <div
         className="absolute inset-0 opacity-60"
         style={{
-          backgroundImage: `url(https://picsum.photos/seed/${seed}/1800/600)`,
+          backgroundImage: `url(https://loremflickr.com/1800/600/${kw}?lock=${lock})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
